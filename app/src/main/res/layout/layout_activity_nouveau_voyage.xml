@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".NouveauVoyage"
+    android:padding="16dp">
+
+    <!-- Titre principal -->
+    <TextView
+        android:id="@+id/textViewNouveauVoyage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NOUVEAU VOYAGE"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp"/>
+
+    <!-- Nom du voyage -->
+    <TextView
+        android:id="@+id/textViewNomVoyage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nom du voyage"
+        android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@+id/textViewNouveauVoyage"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="48dp"/>
+
+    <EditText
+        android:id="@+id/EditTextNomVoyage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@+id/textViewNomVoyage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Mode ajout des points -->
+    <TextView
+        android:id="@+id/textViewModeAjoutPoint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mode d'ajout des points"
+        android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@+id/EditTextNomVoyage"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="32dp"/>
+
+    <Spinner
+        android:id="@+id/spinnerChoixMode"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@+id/textViewModeAjoutPoint"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Périodicité -->
+    <TextView
+        android:id="@+id/textViewPeriodicite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Périodicité de l'ajout des points ( en min)"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spinnerChoixMode" />
+
+    <EditText
+        android:id="@+id/editTextPeriodicite"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:inputType="number"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewPeriodicite" />
+
+    <!-- Bouton -->
+    <Button
+        android:id="@+id/ButtonDemarrerTrajet"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Démarrer le trajet"
+        android:onClick="demarrerVoyageOnclick"
+        app:layout_constraintTop_toBottomOf="@+id/editTextPeriodicite"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_navigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Navigation centrée en bas -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_menu"
+        android:elevation="8dp"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:menu="@menu/menu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="12dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

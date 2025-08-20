@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ProjetAndroid</string>
+
+    <string-array name="mode_options">
+        <item>Manuelle</item>
+        <item>Automatique</item>
+    </string-array>
+
+</resources>
